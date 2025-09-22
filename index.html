@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-code"></i>
+                    <h1>AI Code Generator</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="export-btn" id="exportBtn">
+                        <i class="fas fa-download"></i>
+                        Export
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Input Section -->
+                <section class="input-section">
+                    <div class="input-container">
+                        <div class="input-header">
+                            <h2>Describe what you want to build</h2>
+                            <p>Enter a detailed prompt and let AI generate the code for you</p>
+                        </div>
+                        
+                        <div class="prompt-input-container">
+                            <textarea 
+                                id="promptInput" 
+                                placeholder="Example: Create a React component for a todo list with add, edit, and delete functionality..."
+                                rows="4"
+                            ></textarea>
+                            <div class="input-footer">
+                                <div class="language-selector">
+                                    <label for="languageSelect">Language:</label>
+                                    <select id="languageSelect">
+                                        <option value="javascript">JavaScript</option>
+                                        <option value="python">Python</option>
+                                        <option value="html">HTML</option>
+                                        <option value="css">CSS</option>
+                                        <option value="react">React</option>
+                                        <option value="vue">Vue.js</option>
+                                        <option value="node">Node.js</option>
+                                        <option value="sql">SQL</option>
+                                    </select>
+                                </div>
+                                <button class="generate-btn" id="generateBtn">
+                                    <i class="fas fa-magic"></i>
+                                    Generate Code
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Output Section -->
+                <section class="output-section">
+                    <div class="output-container">
+                        <div class="output-header">
+                            <h3>Generated Code</h3>
+                            <div class="output-actions">
+                                <button class="copy-btn" id="copyBtn" disabled>
+                                    <i class="fas fa-copy"></i>
+                                    Copy
+                                </button>
+                                <button class="run-btn" id="runBtn" disabled>
+                                    <i class="fas fa-play"></i>
+                                    Run
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="code-output" id="codeOutput">
+                            <div class="placeholder">
+                                <i class="fas fa-code"></i>
+                                <p>Your generated code will appear here</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Additional Features -->
+                <section class="features-section">
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <i class="fas fa-lightbulb"></i>
+                            <h4>Smart Suggestions</h4>
+                            <p>Get intelligent code suggestions and improvements</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-bug"></i>
+                            <h4>Error Detection</h4>
+                            <p>Automatically detect and fix common coding errors</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-rocket"></i>
+                            <h4>Optimization</h4>
+                            <p>Generate optimized and efficient code solutions</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+                <p>Generating your code...</p>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div class="toast-container" id="toastContainer"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
